@@ -29,7 +29,8 @@ function json(status, value, method = 'GET', extra = {}) {
 }
 
 function authorized(request, secret) {
-  const actual = Buffer.from(request.headers.get('Authorization') || '');
+  const url = new URL(request.url);
+  const actual = Buffer.from(request.headers.get('Authorization') || ('Bearer ' + (url.searchParams.get('token') || '')));
   const expected = Buffer.from('Bearer ' + secret);
   return actual.length === expected.length && timingSafeEqual(actual, expected);
 }
