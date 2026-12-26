@@ -438,9 +438,10 @@ export function createProvider({
     return { ...stream, ...prepared, total:first.total, quality:str(selected.video_meta?.quality_desc || selected.quality_desc || selected.video_meta?.definition || selected.definition || height(selected) || '自动') };
   }
   return {
-    async home(page=1, options={}) {
-      pageNumber(page); const key='home:'+page; const previous=cached(metadata,key,24); if(previous)return previous;
-      const data=await router(SITE+'/category?tab=1&sort_type=1'+(page>1?'&page='+page:''),options);
+        async home(page=1, options={}, cat='') {
+      pageNumber(page); const key='home:'+cat+':'+page; const previous=cached(metadata,key,24); if(previous)return previous;
+      const path=cat?('/category/real-drama/'+cat+(page>1?'?page='+page:'')):('/category?tab=1&sort_type=1'+(page>1?'&page='+page:''));
+      const data=await router(SITE+path,options);
       const section=data?.loaderData?.category_page ?? data?.loaderData?.['category_$'];
       const rows=section?.recommendList ?? section?.categoryData?.recommendList;
       if(!Array.isArray(rows))throw fail('Home content format changed');
